@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maa Bharti Digital Centre | Professional Video Editing Services</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Noto Sans Devanagari for crisp English/Hindi typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        studio: {
+                            bg: '#0A0A0C',
+                            surface: '#141418',
+                            card: '#1B1B22',
+                            border: '#272732',
+                            amber: '#F59E0B',
+                            indigo: '#6366F1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0A0C;
+            color: #F3F4F6;
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .studio-grid {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.12) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 12, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glow-amber {
+            box-shadow: 0 0 35px -10px rgba(245, 158, 11, 0.45);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: #0A0A0C;
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272732;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+    <!-- Sticky Glassmorphism Navbar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-indigo-600 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-play text-white text-sm ml-0.5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-lg sm:text-xl tracking-tight text-white leading-none">
+                            Maa Bharti <span class="text-amber-500">Digital</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-medium mt-0.5">
+                            माँ भारती अंकीय केंद्र • Video Editing
+                        </span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#services" class="hover:text-amber-400 transition-colors">Services</a>
+                    <a href="#portfolio" class="hover:text-amber-400 transition-colors">Portfolio</a>
+                    <a href="#pricing" class="hover:text-amber-400 transition-colors">Pricing</a>
+                    <a href="#process" class="hover:text-amber-400 transition-colors">Process</a>
+                    <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-black font-semibold text-sm hover:from-amber-400 hover:to-amber-500 transition-all glow-amber">
+                        <i class="fa-solid fa-clapperboard"></i> Book Now
+                    </a>
+                    <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl bg-studio-surface border border-studio-border text-gray-300 hover:text-white focus:outline-none" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-studio-surface border-b border-studio-border px-4 pb-6 pt-2 space-y-3">
+            <a href="#services" class="block py-2 text-gray-300 hover:text-amber-400 font-medium">Services</a>
+            <a href="#portfolio" class="block py-2 text-gray-300 hover:text-amber-400 font-medium">Portfolio</a>
+            <a href="#pricing" class="block py-2 text-gray-300 hover:text-amber-400 font-medium">Pricing</a>
+            <a href="#process" class="block py-2 text-gray-300 hover:text-amber-400 font-medium">Process</a>
+            <a href="#contact" class="block py-2 text-gray-300 hover:text-amber-400 font-medium">Contact</a>
+            <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 text-black font-semibold text-sm mt-2">
+                <i class="fa-solid fa-clapperboard"></i> Book Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 studio-grid overflow-hidden">
+        <div class="absolute top-20 left-1/4 w-72 h-72 bg-amber-500/15 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-indigo-600/20 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-studio-surface border border-studio-border text-xs sm:text-sm font-medium text-amber-400 mb-6">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                India's Trusted Post-Production Studio • 4K HDR Workflow
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight max-w-4xl mx-auto">
+                Your Raw Footage, Transformed into <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-indigo-400">Cinematic Gold</span>
+            </h1>
+            <p class="mt-3 text-xl sm:text-2xl font-semibold text-amber-400/95">
+                आपका कंटेंट, हमारी प्रोफेशनल वीडियो एडिटिंग — हर फ्रेम में परफेक्शन।
+            </p>
+
+            <p class="mt-6 text-base sm:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                High-retention <strong class="text-gray-200">YouTube videos</strong>, viral <strong class="text-gray-200">Reels & Shorts</strong>, cinematic <strong class="text-gray-200">Wedding highlights</strong>, and high-converting <strong class="text-gray-200">Commercial Ads</strong> — delivered fast by Maa Bharti Digital Centre.
+            </p>
+
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold text-base hover:scale-[1.02] transition-transform glow-amber">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Order Video Editing
+                </a>
+                <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-studio-surface border border-studio-border text-white font-semibold text-base hover:border-indigo-500 hover:bg-studio-card transition-all">
+                    <i class="fa-solid fa-circle-play text-indigo-400"></i> View Portfolio
+                </a>
+            </div>
+
+            <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                <div class="p-6 rounded-2xl bg-studio-surface/90 border border-studio-border hover:border-amber-500/40 transition-colors">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-white">500+</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">Projects Delivered</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-studio-surface/90 border border-studio-border hover:border-indigo-500/40 transition-colors">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-amber-400">48h</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">Fast Turnaround</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-studio-surface/90 border border-studio-border hover:border-amber-500/40 transition-colors">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-indigo-400">4K</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">Cinema Color & Quality</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-studio-surface/90 border border-studio-border hover:border-indigo-500/40 transition-colors">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-white">99%</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">Client Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-studio-surface/40 border-y border-studio-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Our Expertise</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Professional Video Editing Services</h2>
+                <p class="mt-3 text-gray-400">Every cut, transition, and sound effect is crafted to boost engagement and tell your story powerfully.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-7 rounded-2xl bg-studio-surface border border-studio-border hover:border-amber-500/50 hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:bg-amber-500 group-hover:text-black transition-colors">
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">YouTube Video Editing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Long-form storytelling, retention pacing, dynamic motion graphics, B-roll integration, and crisp sound design for vlogs, tech, education, and documentaries.</p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-studio-surface border border-studio-border hover:border-indigo-500/50 hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl mb-5 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Reels & YouTube Shorts</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Scroll-stopping vertical edits with trending cuts, animated Hindi/English captions, zoom punches, and punchy SFX designed to go viral.</p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-studio-surface border border-studio-border hover:border-amber-500/50 hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:bg-amber-500 group-hover:text-black transition-colors">
+                        <i class="fa-solid fa-ring"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Wedding & Event Highlights</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Emotional cinematic storytelling, multi-cam syncing, beat-matched highlight reels, pre-wedding films, and timeless color grading.</p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-studio-surface border border-studio-border hover:border-indigo-500/50 hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl mb-5 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Corporate & Commercial Ads</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">High-converting brand promos, product launch videos, social media ad creatives, and clean corporate presentations that drive sales.</p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-studio-surface border border-studio-border hover:border-amber-500/50 hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:bg-amber-500 group-hover:text-black transition-colors">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Color Grading & Audio Mastering</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">DaVinci Resolve cinematic LUTs, skin-tone balancing, noise reduction, EQ, and studio-grade voiceover mastering.</p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-studio-surface border border-studio-border hover:border-indigo-500/50 hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl mb-5 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Thumbnails & Optimization</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">High-CTR custom thumbnail design, engaging Hindi/English hooks, and channel branding assets that maximize clicks and watch time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Portfolio Showcase -->
+    <section id="portfolio" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-indigo-400 font-semibold text-sm uppercase tracking-wider">Selected Work</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Our Editing Portfolio</h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="portfolioFilters">
+                    <button type="button" class="filter-btn active px-4 py-2 rounded-xl text-sm border border-studio-border bg-studio-surface text-gray-300 transition-all" data-filter="all">All</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-xl text-sm border border-studio-border bg-studio-surface text-gray-300 hover:border-amber-500 transition-all" data-filter="youtube">YouTube</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-xl text-sm border border-studio-border bg-studio-surface text-gray-300 hover:border-amber-500 transition-all" data-filter="reels">Reels / Shorts</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-xl text-sm border border-studio-border bg-studio-surface text-gray-300 hover:border-amber-500 transition-all" data-filter="wedding">Wedding</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-xl text-sm border border-studio-border bg-studio-surface text-gray-300 hover:border-amber-500 transition-all" data-filter="commercial">Commercial</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid"></div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans (INR ₹) -->
+    <section id="pricing" class="py-20 bg-studio-surface/40 border-y border-studio-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Transparent Pricing</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Simple, Creator-Friendly Rates</h2>
+                <p class="mt-3 text-gray-400">No hidden fees. Choose a package that fits your content schedule and click to book instantly.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <div class="p-8 rounded-3xl bg-studio-surface border border-studio-border flex flex-col justify-between hover:border-gray-600 transition-all">
+                    <div>
+                        <div class="text-sm font-semibold text-indigo-400 uppercase tracking-wider">Starter Pack</div>
+                        <h3 class="text-2xl font-bold text-white mt-2">Reels & Shorts</h3>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold text-white">₹1,499</span>
+                            <span class="text-gray-400 text-sm">/ video</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mt-2">Best for Instagram creators, coaches & growing Shorts channels.</p>
+
+                        <ul class="mt-8 space-y-3.5 text-sm text-gray-300">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Up to 60 Seconds Vertical (9:16)</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Animated Hindi / English Captions</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Trending Transitions & Sound FX</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Color Correction & Audio Clean</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> 24-Hour Express Delivery</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectPlan('Starter (Reels / Shorts) - ₹1,499')" class="mt-8 w-full py-3.5 rounded-xl bg-studio-card border border-studio-border text-white font-semibold hover:bg-indigo-600 hover:border-indigo-500 transition-all">
+                        Select Plan
+                    </button>
+                </div>
+
+                <div class="relative p-8 rounded-3xl bg-gradient-to-b from-studio-card to-studio-surface border-2 border-amber-500 flex flex-col justify-between glow-amber">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-500 text-black text-xs font-bold uppercase tracking-wider shadow-lg">
+                        Most Popular
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-amber-400 uppercase tracking-wider">Creator Pro</div>
+                        <h3 class="text-2xl font-bold text-white mt-2">YouTube Full Edit</h3>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold text-white">₹3,999</span>
+                            <span class="text-gray-400 text-sm">/ video</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mt-2">High-retention editing built to grow watch time and subscribers.</p>
+
+                        <ul class="mt-8 space-y-3.5 text-sm text-gray-200">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Up to 15 Mins 4K Landscape Edit</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Motion Graphics & Lower Thirds</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> B-Roll, Memes & Dynamic Pacing</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> 1 Free High-CTR Thumbnail Included</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> 2 Rounds of Revisions (48h Delivery)</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectPlan('Creator Pro (YouTube Full Edit) - ₹3,999')" class="mt-8 w-full py-3.5 rounded-xl bg-amber-500 text-black font-bold hover:bg-amber-400 transition-all shadow-lg">
+                        Select Plan
+                    </button>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-studio-surface border border-studio-border flex flex-col justify-between hover:border-gray-600 transition-all">
+                    <div>
+                        <div class="text-sm font-semibold text-indigo-400 uppercase tracking-wider">Cinematic Studio</div>
+                        <h3 class="text-2xl font-bold text-white mt-2">Wedding & Commercial</h3>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold text-white">₹9,999+</span>
+                            <span class="text-gray-400 text-sm">/ project</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mt-2">Tailored for weddings, brand commercials, or monthly retainers.</p>
+
+                        <ul class="mt-8 space-y-3.5 text-sm text-gray-300">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Multi-Cam Sync & Highlight Films</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> DaVinci Resolve Cinema Grading</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Licensed Music & Studio Mastering</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Dedicated Senior Video Editor</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Priority Revisions & Raw Archiving</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectPlan('Cinematic Studio (Wedding / Commercial) - ₹9,999+')" class="mt-8 w-full py-3.5 rounded-xl bg-studio-card border border-studio-border text-white font-semibold hover:bg-indigo-600 hover:border-indigo-500 transition-all">
+                        Select Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="process" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-indigo-400 font-semibold text-sm uppercase tracking-wider">Simple Workflow</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">How It Works</h2>
+                <p class="mt-3 text-gray-400">From raw clips to upload-ready 4K videos in 4 effortless steps.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="relative p-6 rounded-2xl bg-studio-surface border border-studio-border">
+                    <div class="w-10 h-10 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center mb-4">01</div>
+                    <h3 class="text-lg font-bold text-white">Send Footage</h3>
+                    <p class="text-sm text-gray-400 mt-2">Share your raw files via Google Drive, WeTransfer, or Telegram along with your vision & references.</p>
+                </div>
+                <div class="relative p-6 rounded-2xl bg-studio-surface border border-studio-border">
+                    <div class="w-10 h-10 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center mb-4">02</div>
+                    <h3 class="text-lg font-bold text-white">Editing & Grading</h3>
+                    <p class="text-sm text-gray-400 mt-2">Our editors craft the storyline, add motion graphics, sound effects, captions, and cinematic color.</p>
+                </div>
+                <div class="relative p-6 rounded-2xl bg-studio-surface border border-studio-border">
+                    <div class="w-10 h-10 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center mb-4">03</div>
+                    <h3 class="text-lg font-bold text-white">Review & Revisions</h3>
+                    <p class="text-sm text-gray-400 mt-2">Preview the draft and request any tweaks or changes so the final video matches your expectation 100%.</p>
+                </div>
+                <div class="relative p-6 rounded-2xl bg-studio-surface border border-studio-border">
+                    <div class="w-10 h-10 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center mb-4">04</div>
+                    <h3 class="text-lg font-bold text-white">Final 4K Delivery</h3>
+                    <p class="text-sm text-gray-400 mt-2">Receive the crisp, watermark-free master file ready for YouTube, Instagram, or broadcast.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonials -->
+    <section class="py-20 bg-studio-surface/40 border-y border-studio-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Testimonials</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Loved by Creators & Businesses</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-7 rounded-2xl bg-studio-surface border border-studio-border">
+                    <div class="flex text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic">"Maa Bharti Digital Centre transformed my tech channel. My average view duration jumped from 3 minutes to over 7 minutes after switching to their edits!"</p>
+                    <div class="mt-6 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-600/30 text-indigo-300 font-bold flex items-center justify-center">RS</div>
+                        <div>
+                            <div class="text-sm font-bold text-white">Rahul Sharma</div>
+                            <div class="text-xs text-gray-400">Tech YouTuber (240K+ Subs)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-studio-surface border border-studio-border">
+                    <div class="flex text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic">"Our wedding highlight reel was pure magic. Everyone in our family got emotional watching it. Very timely delivery and polite team."</p>
+                    <div class="mt-6 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-600/30 text-amber-300 font-bold flex items-center justify-center">PV</div>
+                        <div>
+                            <div class="text-sm font-bold text-white">Priya & Vivek Verma</div>
+                            <div class="text-xs text-gray-400">Wedding Film Clients, Patna</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-studio-surface border border-studio-border">
+                    <div class="flex text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic">"We order 15 Instagram Reels every month for our clothing brand. Captions, pacing, and color grading are always top-notch and affordable."</p>
+                    <div class="mt-6 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-600/30 text-indigo-300 font-bold flex items-center justify-center">AK</div>
+                        <div>
+                            <div class="text-sm font-bold text-white">Ankit Kumar</div>
+                            <div class="text-xs text-gray-400">Founder, DesiTrends Apparel</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Order Form Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+                <div class="lg:col-span-2 space-y-6">
+                    <div>
+                        <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Start Your Project</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Book Your Video Edit</h2>
+                        <p class="mt-3 text-gray-400 text-sm leading-relaxed">
+                            Fill out the order form with your footage link and instructions. We'll respond within 2 hours on WhatsApp or Email.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-studio-surface border border-studio-border flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/15 text-green-400 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white">Direct WhatsApp</h3>
+                            <p class="text-sm text-gray-400 mt-1">Fastest way to discuss urgent edits</p>
+                            <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-amber-400 font-semibold text-sm hover:underline">+91 98765 43210 →</a>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-studio-surface border border-studio-border flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white">Email Studio</h3>
+                            <p class="text-sm text-gray-400 mt-1">For monthly retainers & brand inquiries</p>
+                            <a href="mailto:contact@maabhartidigital.in" class="inline-block mt-2 text-indigo-400 font-semibold text-sm hover:underline">contact@maabhartidigital.in</a>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-studio-surface border border-studio-border flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white">Studio Location</h3>
+                            <p class="text-sm text-gray-400 mt-1">Maa Bharti Digital Centre, Bihar, India<br>Serving Creators Worldwide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <form id="orderForm" class="p-8 rounded-3xl bg-studio-surface border border-studio-border space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Your Name *</label>
+                                <input type="text" id="clientName" required placeholder="e.g., Rohit Kumar" class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm focus:outline-none focus:border-amber-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Phone / WhatsApp *</label>
+                                <input type="tel" id="clientPhone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm focus:outline-none focus:border-amber-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Email Address *</label>
+                                <input type="email" id="clientEmail" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm focus:outline-none focus:border-amber-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Service / Plan *</label>
+                                <select id="serviceType" required class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm focus:outline-none focus:border-amber-500 transition-colors">
+                                    <option value="Starter (Reels / Shorts) - ₹1,499">Starter (Reels / Shorts) - ₹1,499</option>
+                                    <option value="Creator Pro (YouTube Full Edit) - ₹3,999" selected>Creator Pro (YouTube Full Edit) - ₹3,999</option>
+                                    <option value="Cinematic Studio (Wedding / Commercial) - ₹9,999+">Cinematic Studio (Wedding / Commercial) - ₹9,999+</option>
+                                    <option value="Custom Editing / Retainer">Custom Editing / Monthly Retainer</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Raw Footage Link (Google Drive / WeTransfer)</label>
+                            <input type="url" id="footageLink" placeholder="https://drive.google.com/..." class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm focus:outline-none focus:border-amber-500 transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Project Brief & Instructions *</label>
+                            <textarea id="projectBrief" rows="4" required placeholder="Tell us about your editing style, target duration, language (Hindi/English captions), or any reference video links..." class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm focus:outline-none focus:border-amber-500 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold text-base hover:from-amber-400 hover:to-amber-500 transition-all glow-amber flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Editing Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-studio-surface border-t border-studio-border pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-studio-border">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-indigo-600 flex items-center justify-center">
+                            <i class="fa-solid fa-play text-white text-xs ml-0.5"></i>
+                        </div>
+                        <span class="font-bold text-lg text-white">Maa Bharti <span class="text-amber-500">Digital Centre</span></span>
+                    </div>
+                    <p class="mt-4 text-sm text-gray-400 leading-relaxed max-w-sm">
+                        Empowering Indian creators, couples, and brands with high-retention, cinema-grade video editing services delivered on time.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#services" class="hover:text-amber-400 transition-colors">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-amber-400 transition-colors">Portfolio Showcase</a></li>
+                        <li><a href="#pricing" class="hover:text-amber-400 transition-colors">Pricing Plans</a></li>
+                        <li><a href="#contact" class="hover:text-amber-400 transition-colors">Book an Edit</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4">Connect With Us</h4>
+                    <div class="flex gap-3">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-studio-bg border border-studio-border flex items-center justify-center text-gray-300 hover:text-amber-400 hover:border-amber-400 transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-studio-bg border border-studio-border flex items-center justify-center text-gray-300 hover:text-amber-400 hover:border-amber-400 transition-all"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-studio-bg border border-studio-border flex items-center justify-center text-gray-300 hover:text-amber-400 hover:border-amber-400 transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-studio-bg border border-studio-border flex items-center justify-center text-gray-300 hover:text-amber-400 hover:border-amber-400 transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-gray-500">
+                © 2026 Maa Bharti Digital Centre (माँ भारती अंकीय केंद्र). All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Portfolio Preview Modal -->
+    <div id="portfolioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-studio-surface border border-studio-border rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+            <div class="relative aspect-video bg-black flex items-center justify-center">
+                <img id="modalImage" src="" alt="Project Preview" class="w-full h-full object-cover opacity-80">
+                <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/30">
+                    <div class="w-16 h-16 rounded-full bg-amber-500 text-black flex items-center justify-center text-2xl shadow-xl">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </div>
+                    <span class="mt-3 text-xs font-semibold uppercase tracking-widest text-white bg-black/60 px-3 py-1 rounded-full">Sample Edit Preview</span>
+                </div>
+                <button type="button" onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-amber-500 hover:text-black flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center justify-between gap-4">
+                    <span id="modalCategory" class="text-xs font-semibold uppercase tracking-wider text-amber-400">Category</span>
+                    <span id="modalDuration" class="text-xs text-gray-400"><i class="fa-regular fa-clock mr-1"></i> 12:40</span>
+                </div>
+                <h3 id="modalTitle" class="text-2xl font-bold text-white mt-2">Project Title</h3>
+                <p id="modalDesc" class="text-sm text-gray-400 mt-2 leading-relaxed">Project description goes here.</p>
+                <div class="mt-6 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-studio-bg border border-studio-border text-sm font-medium text-gray-300 hover:text-white">Close</button>
+                    <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-black text-sm font-bold hover:bg-amber-400">Order Similar Edit</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-studio-card border border-amber-500/60 text-white p-4 rounded-2xl shadow-2xl flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm text-white">Order Request Received!</h4>
+            <p id="toastMessage" class="text-xs text-gray-300 mt-0.5">We will contact you shortly on WhatsApp.</p>
+        </div>
+    </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const portfolioItems = [
+            {
+                id: 1,
+                category: 'youtube',
+                categoryLabel: 'YouTube Long-Form',
+                title: 'Tech Flagship Smartphone Review',
+                duration: '12:45',
+                views: '185K Views',
+                image: 'https://placehold.co/640x360/1B1B22/F59E0B?text=Tech+Review+4K+Edit',
+                desc: 'Fast-paced retention edit featuring custom motion graphics, spec callouts, sound-designed B-roll, and crisp voiceover mastering.'
+            },
+            {
+                id: 2,
+                category: 'reels',
+                categoryLabel: 'Reels / Shorts',
+                title: 'Viral Finance Tip Reel (Hindi)',
+                duration: '00:52',
+                views: '1.2M Views',
+                image: 'https://placehold.co/640x360/141418/6366F1?text=Viral+Hindi+Reel+Edit',
+                desc: 'High-energy vertical edit with animated Devanagari/English captions, zoom punches, and trending audio sync.'
+            },
+            {
+                id: 3,
+                category: 'wedding',
+                categoryLabel: 'Wedding Film',
+                title: 'Royal Jaipur Wedding Highlight',
+                duration: '04:30',
+                views: 'Cinema Grade',
+                image: 'https://placehold.co/640x360/1F1A14/F59E0B?text=Royal+Wedding+Highlight',
+                desc: 'Emotional storytelling crafted with multi-cam syncing, DaVinci Resolve warm LUT grading, and beat-matched transitions.'
+            },
+            {
+                id: 4,
+                category: 'commercial',
+                categoryLabel: 'Commercial Ad',
+                title: 'D2C Skincare Product Launch',
+                duration: '00:45',
+                views: '3.4x ROAS',
+                image: 'https://placehold.co/640x360/161822/6366F1?text=Brand+Commercial+Promo',
+                desc: 'Sleek commercial ad creative engineered for Meta & YouTube ads with sharp typography and conversion-focused pacing.'
+            },
+            {
+                id: 5,
+                category: 'youtube',
+                categoryLabel: 'YouTube Documentary',
+                title: 'Historical India Mini-Doc',
+                duration: '18:20',
+                views: '420K Views',
+                image: 'https://placehold.co/640x360/1A1816/F59E0B?text=Documentary+Edit',
+                desc: 'Deep cinematic atmosphere using animated maps, archival zoom effects, subtle risers, and rich ambient soundscape.'
+            },
+            {
+                id: 6,
+                category: 'reels',
+                categoryLabel: 'Reels / Shorts',
+                title: 'Gym & Fitness Motivation Cut',
+                duration: '00:38',
+                views: '640K Views',
+                image: 'https://placehold.co/640x360/18141E/6366F1?text=Fitness+Beat-Sync+Reel',
+                desc: 'High-contrast color grading, speed ramping, and heavy bass beat-sync transitions built for maximum shares.'
+            }
+        ];
+
+        const portfolioGrid = document.getElementById('portfolioGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderPortfolio(filter = 'all') {
+            portfolioGrid.innerHTML = '';
+            const filtered = filter === 'all' ? portfolioItems : portfolioItems.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'group rounded-2xl bg-studio-surface border border-studio-border overflow-hidden cursor-pointer hover:border-amber-500/60 transition-all';
+                card.onclick = () => openModal(item);
+                card.innerHTML = `
+                    <div class="relative aspect-video overflow-hidden bg-black">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div class="w-12 h-12 rounded-full bg-amber-500 text-black flex items-center justify-center text-lg shadow-lg">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 text-white text-xs font-medium">${item.duration}</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="text-amber-400 font-semibold">${item.categoryLabel}</span>
+                            <span class="text-gray-400"><i class="fa-solid fa-eye mr-1"></i>${item.views}</span>
+                        </div>
+                        <h3 class="font-bold text-white group-hover:text-amber-400 transition-colors">${item.title}</h3>
+                    </div>
+                `;
+                portfolioGrid.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        renderPortfolio();
+
+        const modal = document.getElementById('portfolioModal');
+        function openModal(item) {
+            document.getElementById('modalImage').src = item.image;
+            document.getElementById('modalCategory').textContent = item.categoryLabel;
+            document.getElementById('modalDuration').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${item.duration}`;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDesc').textContent = item.desc;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        function selectPlan(planName) {
+            const select = document.getElementById('serviceType');
+            select.value = planName;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('clientName').focus();
+        }
+
+        const orderForm = document.getElementById('orderForm');
+        const toast = document.getElementById('toast');
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const service = document.getElementById('serviceType').value;
+
+            document.getElementById('toastMessage').textContent = `Thank you, ${name}! Your request for "${service}" has been received. We'll reach out shortly.`;
+            toast.classList.remove('hidden');
+            orderForm.reset();
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
